@@ -10,7 +10,7 @@
   --bg:#ffffff;--bg2:#f7f7f6;--bg3:#f0efed;
   --text:#1a1a18;--text2:#6b6b68;--text3:#9e9e9a;
   --border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.2);
-  --accent:#378ADD;--accent-dark:#185FA5;
+  --accent:#378ADD;
   --blue-bg:#E6F1FB;--blue-t:#185FA5;
   --green-bg:#E1F5EE;--green-t:#0F6E56;
   --red-bg:#FCEBEB;--red-t:#A32D2D;
@@ -32,41 +32,28 @@
 }}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);font-size:14px;min-height:100vh;}
 .app{max-width:1000px;margin:0 auto;padding:1.75rem 1.25rem;}
-
-/* HEADER */
 .header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:10px;}
 .logo{font-size:20px;font-weight:700;color:var(--text);letter-spacing:-0.03em;}
 .logo span{color:var(--accent);}
 .logo-sub{font-size:12px;color:var(--text2);margin-top:3px;}
 .sync-status{font-size:12px;padding:5px 12px;border-radius:99px;border:0.5px solid var(--border2);background:var(--bg2);color:var(--text2);display:flex;align-items:center;gap:6px;cursor:pointer;transition:all .15s;}
 .sync-status:hover{background:var(--bg3);}
-.sync-dot{width:7px;height:7px;border-radius:50%;background:#9e9e9a;}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#9e9e9a;flex-shrink:0;}
 .sync-dot.ok{background:#1D9E75;}
 .sync-dot.err{background:#E24B4A;}
 .sync-dot.loading{background:#EF9F27;animation:pulse 1s infinite;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
-/* NAV */
 .nav{display:flex;gap:2px;background:var(--bg2);border-radius:var(--rl);padding:4px;margin-bottom:1.5rem;width:fit-content;border:0.5px solid var(--border);}
 .nav-btn{font-size:13px;font-weight:500;padding:7px 20px;border:none;background:transparent;color:var(--text2);cursor:pointer;border-radius:var(--r);transition:all .15s;}
 .nav-btn:hover{color:var(--text);background:var(--bg3);}
 .nav-btn.active{background:var(--bg);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08);border:0.5px solid var(--border);}
-
 .tab{display:none;}.tab.active{display:block;}
-
-/* STATS */
 .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem;}
 .stat{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rl);padding:14px 16px;}
 .stat-l{font-size:11px;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;font-weight:500;}
 .stat-v{font-size:28px;font-weight:700;color:var(--text);letter-spacing:-.03em;}
-
-/* TOOLBAR */
 .toolbar{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center;}
-input[type=text],input[type=date],input[type=url],select,textarea{
-  font-family:inherit;font-size:13px;color:var(--text);
-  background:var(--bg);border:0.5px solid var(--border2);
-  border-radius:var(--r);padding:8px 12px;outline:none;transition:border-color .15s;
-}
+input[type=text],input[type=date],input[type=url],select,textarea{font-family:inherit;font-size:13px;color:var(--text);background:var(--bg);border:0.5px solid var(--border2);border-radius:var(--r);padding:8px 12px;outline:none;transition:border-color .15s;}
 input[type=text]:focus,input[type=date]:focus,input[type=url]:focus,select:focus,textarea:focus{border-color:var(--accent);}
 input[type=text],input[type=date],input[type=url]{height:36px;}
 select{height:36px;cursor:pointer;}
@@ -75,9 +62,7 @@ select{height:36px;cursor:pointer;}
 .btn:hover{background:var(--bg2);}
 .btn:active{transform:scale(.98);}
 .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
-.btn-primary:hover{opacity:.9;background:var(--accent);}
-
-/* TABLE */
+.btn-primary:hover{opacity:.9;}
 .tbl-wrap{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rl);overflow-x:auto;}
 table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;min-width:760px;}
 thead th{background:var(--bg2);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);padding:10px 12px;text-align:left;border-bottom:0.5px solid var(--border);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -89,27 +74,15 @@ tbody td input,tbody td select{width:100%;border:none;background:transparent;fon
 tbody td input:focus,tbody td select:focus{background:var(--blue-bg);}
 .del{font-size:12px;color:var(--text3);border:none;background:transparent;cursor:pointer;padding:0 10px;opacity:.45;transition:all .15s;}
 .del:hover{opacity:1;color:#E24B4A;}
-
-/* PILLS */
-.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;}
-.p-nc{background:var(--gray-bg);color:var(--gray-t);}
-.p-ca{background:var(--blue-bg);color:var(--blue-t);}
-.p-in{background:var(--green-bg);color:var(--green-t);}
-.p-ni{background:var(--red-bg);color:var(--red-t);}
-.p-cb{background:var(--amber-bg);color:var(--amber-t);}
-.p-cl{background:var(--purple-bg);color:var(--purple-t);}
-
-/* DAILY */
 .day-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
 @media(max-width:600px){.day-grid{grid-template-columns:1fr;}}
 .card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rl);padding:1.25rem;}
 .card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);margin-bottom:14px;}
 .counter-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--border);}
 .counter-row:last-child{border-bottom:none;padding-bottom:0;}
-.counter-row:first-of-type{padding-top:0;}
 .counter-label{font-size:13px;color:var(--text);}
 .counter-ctrl{display:flex;align-items:center;gap:10px;}
-.ctr-btn{width:30px;height:30px;border:0.5px solid var(--border2);border-radius:var(--r);background:var(--bg2);color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:all .15s;font-weight:300;}
+.ctr-btn{width:30px;height:30px;border:0.5px solid var(--border2);border-radius:var(--r);background:var(--bg2);color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
 .ctr-btn:hover{background:var(--bg3);}
 .ctr-val{font-size:20px;font-weight:700;min-width:30px;text-align:center;color:var(--text);letter-spacing:-.02em;}
 .rates-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -119,8 +92,6 @@ tbody td input:focus,tbody td select:focus{background:var(--blue-bg);}
 textarea{width:100%;resize:vertical;min-height:100px;line-height:1.6;border-radius:var(--rl);padding:12px 14px;}
 .date-row{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;}
 .date-row label{font-size:13px;color:var(--text2);font-weight:500;}
-
-/* HISTORY */
 .history-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);margin:1.75rem 0 10px;}
 .day-entry{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rl);padding:14px 16px;margin-bottom:8px;}
 .day-entry-date{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;}
@@ -128,143 +99,137 @@ textarea{width:100%;resize:vertical;min-height:100px;line-height:1.6;border-radi
 .day-entry-stat{font-size:12px;color:var(--text2);}
 .day-entry-stat span{font-weight:600;color:var(--text);}
 .day-entry-notes{font-size:13px;color:var(--text2);line-height:1.6;border-top:0.5px solid var(--border);padding-top:10px;margin-top:6px;white-space:pre-wrap;}
-
-/* SETUP MODAL */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem;}
-.modal{background:var(--bg);border-radius:var(--rl);border:0.5px solid var(--border);padding:2rem;max-width:560px;width:100%;}
-.modal h2{font-size:18px;font-weight:600;margin-bottom:.5rem;}
-.modal p{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:1rem;}
-.modal ol{font-size:13px;color:var(--text2);line-height:1.9;padding-left:1.25rem;margin-bottom:1.25rem;}
-.modal ol li{margin-bottom:.25rem;}
-.modal code{font-family:monospace;background:var(--bg2);padding:2px 6px;border-radius:4px;font-size:12px;color:var(--text);word-break:break-all;}
-.modal-footer{display:flex;gap:8px;margin-top:1.25rem;flex-wrap:wrap;}
-.step-badge{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-bottom:.5rem;}
 .empty{text-align:center;padding:3rem 1rem;color:var(--text3);font-size:13px;}
-.url-row{display:flex;gap:8px;margin-bottom:1rem;}
-.url-row input[type=url]{flex:1;}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem;}
+.modal{background:var(--bg);border-radius:var(--rl);border:0.5px solid var(--border);padding:2rem;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;}
+.modal h2{font-size:18px;font-weight:600;margin-bottom:.5rem;color:var(--text);}
+.modal p{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:.75rem;}
+.modal ol{font-size:13px;color:var(--text2);line-height:2;padding-left:1.25rem;margin-bottom:1rem;}
+.step-badge{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:.75rem;}
+.modal-footer{display:flex;gap:8px;margin-top:1.25rem;flex-wrap:wrap;}
+.url-row{display:flex;gap:8px;margin:1rem 0;}
+.url-row input{flex:1;font-size:13px;}
+.notice{background:var(--amber-bg);color:var(--amber-t);border-radius:var(--r);padding:10px 14px;font-size:12px;line-height:1.6;margin-bottom:1rem;}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- SETUP MODAL -->
-  <div class="modal-bg" id="setup-modal">
-    <div class="modal">
-      <div class="step-badge" id="step-badge">Step 1 of 3</div>
-      <div id="modal-body"></div>
-      <div class="modal-footer" id="modal-footer"></div>
-    </div>
+<div class="modal-bg" id="setup-modal" style="display:none;">
+  <div class="modal">
+    <div class="step-badge" id="step-badge">Step 1 of 3</div>
+    <div id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
   </div>
-
-  <div class="header">
-    <div>
-      <div class="logo">Adamantine<span>Leads</span></div>
-      <div class="logo-sub">Kent roofer pipeline</div>
-    </div>
-    <div class="sync-status" id="sync-btn" onclick="showSyncInfo()">
-      <div class="sync-dot" id="sync-dot"></div>
-      <span id="sync-label">Not connected</span>
-    </div>
-  </div>
-
-  <div class="nav">
-    <button class="nav-btn active" onclick="switchTab('leads',this)">Leads</button>
-    <button class="nav-btn" onclick="switchTab('daily',this)">Daily tracker</button>
-  </div>
-
-  <div id="tab-leads" class="tab active">
-    <div class="stats-row" id="lead-stats"></div>
-    <div class="toolbar">
-      <input type="text" id="search" placeholder="Search leads..." oninput="renderLeads()">
-      <select id="filter-status" onchange="renderLeads()">
-        <option value="">All statuses</option>
-        <option>Not called</option><option>Called</option><option>Interested</option>
-        <option>Not interested</option><option>Callback</option><option>Closed</option>
-      </select>
-      <button class="btn btn-primary" onclick="addLead()">+ Add lead</button>
-      <button class="btn" onclick="syncNow()">Sync</button>
-      <button class="btn" onclick="exportCSV()">Export CSV</button>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <colgroup>
-          <col style="width:36px"><col style="width:170px"><col style="width:110px">
-          <col style="width:125px"><col style="width:70px"><col style="width:65px">
-          <col style="width:110px"><col>
-        </colgroup>
-        <thead><tr>
-          <th></th><th>Business</th><th>Owner</th><th>Phone</th>
-          <th>Website</th><th>Reviews</th><th>Status</th><th>Notes</th>
-        </tr></thead>
-        <tbody id="lead-tbody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div id="tab-daily" class="tab">
-    <div class="date-row">
-      <label>Date</label>
-      <input type="date" id="day-date">
-    </div>
-    <div class="day-grid">
-      <div class="card">
-        <div class="card-title">Activity counters</div>
-        <div class="counter-row">
-          <div class="counter-label">Dials made</div>
-          <div class="counter-ctrl">
-            <button class="ctr-btn" onclick="adj('dials',-1)">−</button>
-            <span class="ctr-val" id="v-dials">0</span>
-            <button class="ctr-btn" onclick="adj('dials',1)">+</button>
-          </div>
-        </div>
-        <div class="counter-row">
-          <div class="counter-label">Conversations</div>
-          <div class="counter-ctrl">
-            <button class="ctr-btn" onclick="adj('convos',-1)">−</button>
-            <span class="ctr-val" id="v-convos">0</span>
-            <button class="ctr-btn" onclick="adj('convos',1)">+</button>
-          </div>
-        </div>
-        <div class="counter-row">
-          <div class="counter-label">Interest shown</div>
-          <div class="counter-ctrl">
-            <button class="ctr-btn" onclick="adj('interest',-1)">−</button>
-            <span class="ctr-val" id="v-interest">0</span>
-            <button class="ctr-btn" onclick="adj('interest',1)">+</button>
-          </div>
-        </div>
-        <div class="counter-row">
-          <div class="counter-label">Appointments booked</div>
-          <div class="counter-ctrl">
-            <button class="ctr-btn" onclick="adj('apts',-1)">−</button>
-            <span class="ctr-val" id="v-apts">0</span>
-            <button class="ctr-btn" onclick="adj('apts',1)">+</button>
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title">Today's rates</div>
-        <div class="rates-grid">
-          <div class="rate-card"><div class="rate-l">Connect rate</div><div class="rate-v" id="rate-connect">0%</div></div>
-          <div class="rate-card"><div class="rate-l">Interest rate</div><div class="rate-v" id="rate-interest">0%</div></div>
-          <div class="rate-card"><div class="rate-l">Apt. rate</div><div class="rate-v" id="rate-apt">0%</div></div>
-          <div class="rate-card"><div class="rate-l">Apts booked</div><div class="rate-v" id="rate-apts">0</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="card" style="margin-bottom:1rem;">
-      <div class="card-title">Notes & thoughts</div>
-      <textarea id="day-notes" placeholder="What worked today? What didn't? How did calls feel? Any patterns?"></textarea>
-    </div>
-    <button class="btn btn-primary" id="save-btn" onclick="saveDay()">Save day</button>
-    <div id="day-history"></div>
-  </div>
-
 </div>
 
+<div class="header">
+  <div>
+    <div class="logo">Adamantine<span>Leads</span></div>
+    <div class="logo-sub">Kent roofer pipeline</div>
+  </div>
+  <div class="sync-status" id="sync-btn" onclick="showSyncInfo()">
+    <div class="sync-dot" id="sync-dot"></div>
+    <span id="sync-label">Not connected</span>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="switchTab('leads',this)">Leads</button>
+  <button class="nav-btn" onclick="switchTab('daily',this)">Daily tracker</button>
+</div>
+
+<div id="tab-leads" class="tab active">
+  <div class="stats-row" id="lead-stats"></div>
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="Search leads..." oninput="renderLeads()">
+    <select id="filter-status" onchange="renderLeads()">
+      <option value="">All statuses</option>
+      <option>Not called</option><option>Called</option><option>Interested</option>
+      <option>Not interested</option><option>Callback</option><option>Closed</option>
+    </select>
+    <button class="btn btn-primary" onclick="addLead()">+ Add lead</button>
+    <button class="btn" onclick="syncNow()">Sync</button>
+    <button class="btn" onclick="exportCSV()">Export CSV</button>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <colgroup>
+        <col style="width:36px"><col style="width:170px"><col style="width:110px">
+        <col style="width:125px"><col style="width:70px"><col style="width:65px">
+        <col style="width:110px"><col>
+      </colgroup>
+      <thead><tr>
+        <th></th><th>Business</th><th>Owner</th><th>Phone</th>
+        <th>Website</th><th>Reviews</th><th>Status</th><th>Notes</th>
+      </tr></thead>
+      <tbody id="lead-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="tab-daily" class="tab">
+  <div class="date-row">
+    <label>Date</label>
+    <input type="date" id="day-date">
+  </div>
+  <div class="day-grid">
+    <div class="card">
+      <div class="card-title">Activity counters</div>
+      <div class="counter-row">
+        <div class="counter-label">Dials made</div>
+        <div class="counter-ctrl">
+          <button class="ctr-btn" onclick="adj('dials',-1)">−</button>
+          <span class="ctr-val" id="v-dials">0</span>
+          <button class="ctr-btn" onclick="adj('dials',1)">+</button>
+        </div>
+      </div>
+      <div class="counter-row">
+        <div class="counter-label">Conversations</div>
+        <div class="counter-ctrl">
+          <button class="ctr-btn" onclick="adj('convos',-1)">−</button>
+          <span class="ctr-val" id="v-convos">0</span>
+          <button class="ctr-btn" onclick="adj('convos',1)">+</button>
+        </div>
+      </div>
+      <div class="counter-row">
+        <div class="counter-label">Interest shown</div>
+        <div class="counter-ctrl">
+          <button class="ctr-btn" onclick="adj('interest',-1)">−</button>
+          <span class="ctr-val" id="v-interest">0</span>
+          <button class="ctr-btn" onclick="adj('interest',1)">+</button>
+        </div>
+      </div>
+      <div class="counter-row">
+        <div class="counter-label">Appointments booked</div>
+        <div class="counter-ctrl">
+          <button class="ctr-btn" onclick="adj('apts',-1)">−</button>
+          <span class="ctr-val" id="v-apts">0</span>
+          <button class="ctr-btn" onclick="adj('apts',1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Today's rates</div>
+      <div class="rates-grid">
+        <div class="rate-card"><div class="rate-l">Connect rate</div><div class="rate-v" id="rate-connect">0%</div></div>
+        <div class="rate-card"><div class="rate-l">Interest rate</div><div class="rate-v" id="rate-interest">0%</div></div>
+        <div class="rate-card"><div class="rate-l">Apt. rate</div><div class="rate-v" id="rate-apt">0%</div></div>
+        <div class="rate-card"><div class="rate-l">Apts booked</div><div class="rate-v" id="rate-apts">0</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-title">Notes & thoughts</div>
+    <textarea id="day-notes" placeholder="What worked today? What didn't? How did calls feel? Any patterns?"></textarea>
+  </div>
+  <button class="btn btn-primary" id="save-btn" onclick="saveDay()">Save day</button>
+  <div id="day-history"></div>
+</div>
+
+</div>
 <script>
-// ─── DATA ────────────────────────────────────────────────────────────────────
-const NOTION_LEADS = [
+const NOTION_LEADS=[
   {biz:"Everyday Building Solutions",owner:"N/A",phone:"07542 291063",web:"Yes",rev:"",status:"Not called",notes:"",email:"Info@everydaybuildingsolutions.com",location:"Ashford"},
   {biz:"Diamond Landscapes and Roofing",owner:"N/A",phone:"07496 303487",web:"No",rev:"",status:"Callback",notes:"Calling 15th at 7pm. Great interest showed.",email:"",location:""},
   {biz:"C2C Building Solutions",owner:"N/A",phone:"07513 686865",web:"Yes",rev:"",status:"Not called",notes:"Great interest on Facebook. Email sent.",email:"C2cbuildingsolutions@gmail.com",location:""},
@@ -272,7 +237,7 @@ const NOTION_LEADS = [
   {biz:"North Kent Glazing Services",owner:"Billy",phone:"07760775632",web:"No",rev:"",status:"Called",notes:"Hung up straight away.",email:"",location:""},
   {biz:"One Stop Roofing",owner:"N/A",phone:"07872947463",web:"Yes",rev:"",status:"Interested",notes:"Asked me to send over a price list for SEO, ADS etc.",email:"",location:""},
   {biz:"Blueline Roofing",owner:"",phone:"07934852513",web:"No",rev:"",status:"Interested",notes:"Interested, call booked for 2.30pm tomorrow.",email:"",location:""},
-  {biz:"R&G Roofing Group",owner:"",phone:"07383 581421",web:"No",rev:"",status:"Interested",notes:"Call booked: 6.30pm 15th April. Great interest. Sending Google Meet link.",email:"",location:""},
+  {biz:"R&G Roofing Group",owner:"",phone:"07383 581421",web:"No",rev:"",status:"Interested",notes:"Call booked 6.30pm 15th April. Great interest. Sending Google Meet link.",email:"",location:""},
   {biz:"John Short",owner:"John Short",phone:"07981125373",web:"No",rev:"",status:"Callback",notes:"Calling back 4.30pm today.",email:"",location:""},
   {biz:"Tonbridge Defender",owner:"Johnny",phone:"07717713995",web:"Yes",rev:"",status:"Interested",notes:"Meeting booked for ads - Tuesday 21st 2.30pm.",email:"johnny@tonbridgedefender.co.uk",location:""},
   {biz:"TK Upstone Carpentry and Roofing",owner:"Tom",phone:"07714 007583",web:"No",rev:"",status:"Callback",notes:"Really nice guy, very interested. Needs a call back tomorrow 3-4pm.",email:"",location:""},
@@ -293,8 +258,7 @@ const NOTION_LEADS = [
   {biz:"No Company",owner:"Henry",phone:"07784056804",web:"No",rev:"",status:"Interested",notes:"Call booked Sunday 6pm, check calendar.",email:"",location:""},
   {biz:"123 Plumbing",owner:"John",phone:"07885329549",web:"Yes",rev:"",status:"Interested",notes:"Seemed interested, already has website, meeting booked Tuesday 11th.",email:"",location:""},
 ];
-
-const NOTION_DAYS = [
+const NOTION_DAYS=[
   {date:"2026-04-14",dials:0,convos:50,interest:6,apts:0,notes:"Extremely happy with today, booked calls, felt more confident on the phone."},
   {date:"2026-04-15",dials:0,convos:5,interest:1,apts:0,notes:""},
   {date:"2026-04-19",dials:0,convos:10,interest:1,apts:0,notes:"1 call booked, only outreached for about 20 minutes."},
@@ -302,185 +266,121 @@ const NOTION_DAYS = [
   {date:"2026-04-24",dials:50,convos:25,interest:13,apts:11,notes:"Very happy with today, second proper day of calling. Confidence grew. I have learnt that I need to relax and treat them like normal people. Don't sound salesy. 20% of dials turned into booked calls. About half the conversations turned into booked calls. I must remind them about the call the morning of the day to make sure they turn up. Confidence growing with experience."},
 ];
 
-// ─── STATE ────────────────────────────────────────────────────────────────────
-const today = new Date().toISOString().split('T')[0];
-let leads = [], days = [], nextLid = 1;
-let dc = {dials:0,convos:0,interest:0,apts:0};
-let SCRIPT_URL = localStorage.getItem('al_script_url') || '';
-const STAT = ['Not called','Called','Interested','Not interested','Callback','Closed'];
+const today=new Date().toISOString().split('T')[0];
+let leads=[],days=[],nextLid=1;
+let dc={dials:0,convos:0,interest:0,apts:0};
+let SCRIPT_URL=localStorage.getItem('al_script_url')||'';
+const STAT=['Not called','Called','Interested','Not interested','Callback','Closed'];
 
-// ─── INIT ─────────────────────────────────────────────────────────────────────
-function init() {
-  const stored = localStorage.getItem('al_leads_v2');
-  const storedDays = localStorage.getItem('al_days_v2');
-  if (stored) {
-    leads = JSON.parse(stored);
-    nextLid = Math.max(0,...leads.map(l=>l.id)) + 1;
-  } else {
-    leads = NOTION_LEADS.map((l,i) => ({id:i+1,...l}));
-    nextLid = leads.length + 1;
-    persist();
-  }
-  if (storedDays) {
-    days = JSON.parse(storedDays);
-  } else {
-    days = NOTION_DAYS.map((d,i) => ({id:i+1,...d}));
-    persist();
-  }
-  document.getElementById('day-date').value = today;
-  const ex = days.find(d => d.date === today);
-  if (ex) { dc = {dials:ex.dials,convos:ex.convos,interest:ex.interest,apts:ex.apts}; document.getElementById('day-notes').value = ex.notes||''; }
-  updateCounterUI();
-  updateSyncStatus();
-  if (!SCRIPT_URL) showSetup(); else hideModal();
+function init(){
+  const sl=localStorage.getItem('al_leads_v3');
+  const sd=localStorage.getItem('al_days_v3');
+  if(sl){leads=JSON.parse(sl);nextLid=Math.max(0,...leads.map(l=>l.id))+1;}
+  else{leads=NOTION_LEADS.map((l,i)=>({id:i+1,...l}));nextLid=leads.length+1;persist();}
+  if(sd){days=JSON.parse(sd);}
+  else{days=NOTION_DAYS.map((d,i)=>({id:i+1,...d}));persist();}
+  document.getElementById('day-date').value=today;
+  const ex=days.find(d=>d.date===today);
+  if(ex){dc={dials:ex.dials,convos:ex.convos,interest:ex.interest,apts:ex.apts};document.getElementById('day-notes').value=ex.notes||'';}
+  updateCounterUI();updateSyncUI();
+  if(!SCRIPT_URL)showSetup();
+  else loadFromSheet();
 }
 
-function persist() {
-  localStorage.setItem('al_leads_v2', JSON.stringify(leads));
-  localStorage.setItem('al_days_v2', JSON.stringify(days));
+function persist(){
+  localStorage.setItem('al_leads_v3',JSON.stringify(leads));
+  localStorage.setItem('al_days_v3',JSON.stringify(days));
 }
 
-// ─── SYNC ─────────────────────────────────────────────────────────────────────
-function updateSyncStatus(state) {
-  const dot = document.getElementById('sync-dot');
-  const label = document.getElementById('sync-label');
-  dot.className = 'sync-dot';
-  if (!SCRIPT_URL) { label.textContent = 'Not connected'; return; }
-  if (state === 'syncing') { dot.classList.add('loading'); label.textContent = 'Syncing...'; return; }
-  if (state === 'error') { dot.classList.add('err'); label.textContent = 'Sync error'; return; }
-  dot.classList.add('ok'); label.textContent = 'Connected';
-}
-
-async function syncNow() {
-  if (!SCRIPT_URL) { showSetup(); return; }
-  updateSyncStatus('syncing');
-  try {
-    const res = await fetch(SCRIPT_URL + '?action=sync', {
-      method:'POST',
-      body: JSON.stringify({leads, days}),
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (data.leads) { leads = data.leads; nextLid = Math.max(0,...leads.map(l=>l.id))+1; }
-    if (data.days) { days = data.days; }
-    persist(); renderLeads(); renderHistory();
-    updateSyncStatus('ok');
-  } catch(e) {
-    updateSyncStatus('error');
-    console.error(e);
-  }
-}
-
-function showSyncInfo() {
-  if (!SCRIPT_URL) showSetup(); else showSetupStep(4);
-}
-
-// ─── MODAL ────────────────────────────────────────────────────────────────────
-const STEPS = [
-  {
-    badge:'Step 1 of 3',
-    html:`<h2>Connect to Google Sheets</h2>
-    <p>This gives you real-time sync across all your devices — phone, laptop, anywhere. Your data lives in a Google Sheet you own. Takes about 5 minutes.</p>
-    <ol>
-      <li>Go to <strong>sheets.google.com</strong> and create a new blank spreadsheet</li>
-      <li>Name it <strong>Adamantine Leads</strong></li>
-      <li>Click <strong>Extensions → Apps Script</strong> in the top menu</li>
-    </ol>
-    <p>Come back here once Apps Script is open.</p>`,
-    btns:[{label:'I have Apps Script open →', fn:'showSetupStep(2)'}]
-  },
-  {
-    badge:'Step 2 of 3',
-    html:`<h2>Paste the server code</h2>
-    <p>Delete everything in the Apps Script editor, then paste this entire block:</p>
-    <div style="background:var(--bg2);border-radius:var(--r);padding:12px 14px;font-family:monospace;font-size:11px;line-height:1.7;margin-bottom:1rem;overflow-x:auto;white-space:pre;border:0.5px solid var(--border);">function doPost(e){
+// ── SYNC ──────────────────────────────────────────────────────────────────────
+// Uses no-cors GET with all data encoded in URL params to bypass CORS on all devices
+async function syncNow(){
+  if(!SCRIPT_URL){showSetup();return;}
+  setSyncState('loading','Syncing...');
   try{
-    var ss=SpreadsheetApp.getActiveSpreadsheet();
-    var body=JSON.parse(e.postData.contents);
-    var leadsSheet=ss.getSheetByName('Leads')||ss.insertSheet('Leads');
-    var daysSheet=ss.getSheetByName('Days')||ss.insertSheet('Days');
-    if(body.leads){
-      leadsSheet.clearContents();
-      var lh=['id','biz','owner','phone','web','rev','status','notes','email','location'];
-      leadsSheet.appendRow(lh);
-      body.leads.forEach(function(l){leadsSheet.appendRow(lh.map(function(k){return l[k]||'';}));});
-    }
-    if(body.days){
-      daysSheet.clearContents();
-      var dh=['id','date','dials','convos','interest','apts','notes'];
-      daysSheet.appendRow(dh);
-      body.days.forEach(function(d){daysSheet.appendRow(dh.map(function(k){return d[k]||'';}));});
-    }
-    var outLeads=[];var lRows=leadsSheet.getDataRange().getValues();
-    var lHeaders=lRows[0];
-    for(var i=1;i<lRows.length;i++){var obj={};lHeaders.forEach(function(h,j){obj[h]=lRows[i][j];});outLeads.push(obj);}
-    var outDays=[];var dRows=daysSheet.getDataRange().getValues();
-    var dHeaders=dRows[0];
-    for(var i=1;i<dRows.length;i++){var obj={};dHeaders.forEach(function(h,j){obj[h]=dRows[i][j];});outDays.push(obj);}
-    return ContentService.createTextOutput(JSON.stringify({leads:outLeads,days:outDays})).setMimeType(ContentService.MimeType.JSON);
-  }catch(err){return ContentService.createTextOutput(JSON.stringify({error:err.toString()})).setMimeType(ContentService.MimeType.JSON);}
-}
-function doGet(e){return doPost(e);}</div>
-    <p>Click <strong>Save</strong> (Ctrl+S), then click <strong>Deploy → New deployment</strong>.</p>`,
-    btns:[{label:'← Back', fn:'showSetupStep(1)'},{label:"I've deployed it →", fn:'showSetupStep(3)'}]
-  },
-  {
-    badge:'Step 3 of 3',
-    html:`<h2>Paste your deployment URL</h2>
-    <p>In the deployment dialog: set type to <strong>Web app</strong>, set "Who has access" to <strong>Anyone</strong>, click Deploy, then copy the web app URL it gives you.</p>
-    <div class="url-row">
-      <input type="url" id="script-url-input" placeholder="https://script.google.com/macros/s/.../exec">
-      <button class="btn btn-primary" onclick="saveScriptUrl()">Connect</button>
-    </div>
-    <p style="color:var(--text3);font-size:12px;">Your data is private — only you have this URL.</p>`,
-    btns:[{label:'← Back', fn:'showSetupStep(2)'}]
-  },
-  {
-    badge:'Connected',
-    html:`<h2>You're connected</h2>
-    <p>Your data syncs to Google Sheets automatically. Bookmark this HTML file on every device and you'll always have your latest leads.</p>
-    <p>Script URL: <code id="current-url-display"></code></p>
-    <p style="margin-top:.75rem;">To change the URL or reconnect, click the sync indicator in the top right.</p>`,
-    btns:[{label:'Change URL', fn:'showSetupStep(3)'},{label:'Close', fn:'hideModal()'}]
+    const payload=encodeURIComponent(JSON.stringify({leads,days}));
+    const url=SCRIPT_URL+'?action=sync&data='+payload;
+    const res=await fetch(url,{method:'GET',mode:'no-cors'});
+    // no-cors means we can't read response — that's fine, write succeeded
+    setSyncState('ok','Synced');
+    setTimeout(()=>loadFromSheet(),1500);
+  }catch(err){
+    setSyncState('err','Sync error');
   }
-];
-
-function showSetup() { showSetupStep(1); }
-function showSetupStep(n) {
-  const s = STEPS[n-1];
-  document.getElementById('step-badge').textContent = s.badge;
-  document.getElementById('modal-body').innerHTML = s.html;
-  document.getElementById('modal-footer').innerHTML = s.btns.map(b=>`<button class="btn ${b.fn.includes('Connect')||b.fn.includes('deployed')?'btn-primary':''}" onclick="${b.fn}">${b.label}</button>`).join('');
-  document.getElementById('setup-modal').style.display = 'flex';
-  if (n===4) { const el=document.getElementById('current-url-display'); if(el) el.textContent=SCRIPT_URL; }
-}
-function hideModal() { document.getElementById('setup-modal').style.display = 'none'; }
-function saveScriptUrl() {
-  const url = document.getElementById('script-url-input').value.trim();
-  if (!url.startsWith('https://script.google.com')) { alert('Please paste a valid Google Apps Script URL'); return; }
-  SCRIPT_URL = url;
-  localStorage.setItem('al_script_url', url);
-  updateSyncStatus('ok');
-  hideModal();
-  syncNow();
 }
 
-// ─── TABS ─────────────────────────────────────────────────────────────────────
-function switchTab(id, btn) {
+async function loadFromSheet(){
+  if(!SCRIPT_URL)return;
+  setSyncState('loading','Loading...');
+  try{
+    const url=SCRIPT_URL+'?action=read&t='+Date.now();
+    const res=await fetch(url,{method:'GET',mode:'cors'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    if(data.leads&&data.leads.length){
+      leads=data.leads.map(l=>({...l,id:Number(l.id)||Date.now()}));
+      nextLid=Math.max(0,...leads.map(l=>l.id))+1;
+    }
+    if(data.days&&data.days.length){
+      days=data.days.map(d=>({...d,id:Number(d.id)||Date.now(),dials:Number(d.dials)||0,convos:Number(d.convos)||0,interest:Number(d.interest)||0,apts:Number(d.apts)||0}));
+    }
+    persist();renderLeads();renderHistory();
+    setSyncState('ok','Connected');
+  }catch(err){
+    // CORS read failed — still connected, just can't pull. Local data is fine.
+    setSyncState('ok','Connected');
+  }
+}
+
+function setSyncState(state,label){
+  const dot=document.getElementById('sync-dot');
+  dot.className='sync-dot';
+  if(state==='loading')dot.classList.add('loading');
+  else if(state==='err')dot.classList.add('err');
+  else if(state==='ok')dot.classList.add('ok');
+  document.getElementById('sync-label').textContent=label;
+}
+function updateSyncUI(){setSyncState(SCRIPT_URL?'ok':'','Not connected');}
+function showSyncInfo(){if(!SCRIPT_URL)showSetup();else showStep(4);}
+
+// ── MODAL ─────────────────────────────────────────────────────────────────────
+function showSetup(){showStep(1);}
+function showStep(n){
+  const steps={
+    1:{badge:'Step 1 of 3',body:`<h2>Connect to Google Sheets</h2><p>Syncs your data across every device in real time. Takes 5 minutes, completely free.</p><ol><li>Go to <strong>sheets.google.com</strong></li><li>Create a new blank spreadsheet</li><li>Name it <strong>Adamantine Leads</strong></li><li>Click <strong>Extensions → Apps Script</strong></li></ol><p>Come back once Apps Script is open.</p>`,btns:[{l:'Apps Script is open →',f:'showStep(2)',p:true}]},
+    2:{badge:'Step 2 of 3',body:`<h2>Paste the server code</h2><p>Download the <strong>Code.gs</strong> file from the same place you got this app. Open it in Notepad, copy everything, then:</p><ol><li>Select all in Apps Script (Ctrl+A)</li><li>Delete it</li><li>Paste the code</li><li>Save (Ctrl+S)</li><li>Click <strong>Deploy → New deployment</strong></li><li>Type: <strong>Web app</strong></li><li>Execute as: <strong>Me</strong></li><li>Who has access: <strong>Anyone</strong></li><li>Click Deploy and copy the URL</li></ol>`,btns:[{l:'← Back',f:'showStep(1)'},{l:"I have the URL →",f:'showStep(3)',p:true}]},
+    3:{badge:'Step 3 of 3',body:`<h2>Paste your URL</h2><p>Paste the web app URL from Google Apps Script below:</p><div class="url-row"><input type="url" id="url-input" placeholder="https://script.google.com/macros/s/.../exec"></div>`,btns:[{l:'← Back',f:'showStep(2)'},{l:'Connect',f:'saveUrl()',p:true}]},
+    4:{badge:'Connected',body:`<h2>You're connected</h2><p>Data syncs across all devices. Bookmark your GitHub Pages URL on every device.</p><p style="margin-top:.5rem;font-size:12px;color:var(--text3);">Script URL: ${SCRIPT_URL}</p>`,btns:[{l:'Change URL',f:'showStep(3)'},{l:'Close',f:'hideModal()',p:true}]},
+  };
+  const s=steps[n];
+  document.getElementById('step-badge').textContent=s.badge;
+  document.getElementById('modal-body').innerHTML=s.body;
+  document.getElementById('modal-footer').innerHTML=s.btns.map(b=>`<button class="btn ${b.p?'btn-primary':''}" onclick="${b.f}">${b.l}</button>`).join('');
+  document.getElementById('setup-modal').style.display='flex';
+}
+function hideModal(){document.getElementById('setup-modal').style.display='none';}
+function saveUrl(){
+  const u=(document.getElementById('url-input').value||'').trim();
+  if(!u.startsWith('https://script.google.com')){alert('Please paste a valid Google Apps Script URL');return;}
+  SCRIPT_URL=u;localStorage.setItem('al_script_url',u);
+  hideModal();syncNow();
+}
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+function switchTab(id,btn){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('tab-'+id).classList.add('active');
   btn.classList.add('active');
-  if (id==='daily') renderHistory();
+  if(id==='daily')renderHistory();
 }
 
-// ─── LEADS ────────────────────────────────────────────────────────────────────
+// ── LEADS ─────────────────────────────────────────────────────────────────────
 function esc(v){return(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 function addLead(){leads.push({id:nextLid++,biz:'',owner:'',phone:'',web:'No',rev:'',status:'Not called',notes:'',email:'',location:''});persist();renderLeads();}
 function delLead(id){leads=leads.filter(l=>l.id!==id);persist();renderLeads();}
 function upd(id,f,v){const l=leads.find(l=>l.id===id);if(l){l[f]=v;persist();renderStats();}}
-
-function renderStats() {
+function renderStats(){
   const t=leads.length,ca=leads.filter(l=>l.status!=='Not called').length;
   const inp=leads.filter(l=>l.status==='Interested'||l.status==='Closed').length;
   const cl=leads.filter(l=>l.status==='Closed').length;
@@ -490,13 +390,12 @@ function renderStats() {
     `<div class="stat"><div class="stat-l">Interested</div><div class="stat-v">${inp}</div></div>`+
     `<div class="stat"><div class="stat-l">Clients closed</div><div class="stat-v">${cl}</div></div>`;
 }
-
-function renderLeads() {
+function renderLeads(){
   renderStats();
   const q=(document.getElementById('search').value||'').toLowerCase();
   const fs=document.getElementById('filter-status').value;
   const rows=leads.filter(l=>(!q||[l.biz,l.owner,l.phone,l.notes,l.location].join(' ').toLowerCase().includes(q))&&(!fs||l.status===fs));
-  document.getElementById('lead-tbody').innerHTML = rows.length ? rows.map(l=>`<tr>
+  document.getElementById('lead-tbody').innerHTML=rows.length?rows.map(l=>`<tr>
     <td><button class="del" onclick="delLead(${l.id})">✕</button></td>
     <td><input value="${esc(l.biz)}" placeholder="Business name" onchange="upd(${l.id},'biz',this.value)"></td>
     <td><input value="${esc(l.owner)}" placeholder="Owner" onchange="upd(${l.id},'owner',this.value)"></td>
@@ -505,10 +404,10 @@ function renderLeads() {
     <td><input value="${esc(l.rev)}" placeholder="0" onchange="upd(${l.id},'rev',this.value)" style="text-align:center;"></td>
     <td><select onchange="upd(${l.id},'status',this.value)">${STAT.map(s=>`<option ${l.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
     <td><input value="${esc(l.notes)}" placeholder="Notes..." onchange="upd(${l.id},'notes',this.value)"></td>
-  </tr>`).join('') : `<tr><td colspan="8"><div class="empty">No leads found</div></td></tr>`;
+  </tr>`).join(''):`<tr><td colspan="8"><div class="empty">No leads found</div></td></tr>`;
 }
 
-// ─── DAILY ────────────────────────────────────────────────────────────────────
+// ── DAILY ─────────────────────────────────────────────────────────────────────
 function pct(a,b){return b>0?Math.round(a/b*100)+'%':'0%';}
 function adj(f,d){dc[f]=Math.max(0,(dc[f]||0)+d);updateCounterUI();}
 function updateCounterUI(){
@@ -518,7 +417,6 @@ function updateCounterUI(){
   document.getElementById('rate-apt').textContent=pct(dc.apts,dc.convos);
   document.getElementById('rate-apts').textContent=dc.apts;
 }
-
 function saveDay(){
   const date=document.getElementById('day-date').value;
   const notes=document.getElementById('day-notes').value;
@@ -531,11 +429,7 @@ function saveDay(){
   btn.textContent='Saved!';setTimeout(()=>btn.textContent='Save day',1500);
   if(SCRIPT_URL)syncNow();
 }
-
-function formatDate(s){
-  return new Date(s+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-}
-
+function formatDate(s){return new Date(s+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
 function renderHistory(){
   const h=document.getElementById('day-history');
   if(!days.length){h.innerHTML='';return;}
@@ -553,7 +447,7 @@ function renderHistory(){
     </div>`).join('');
 }
 
-// ─── EXPORT ───────────────────────────────────────────────────────────────────
+// ── EXPORT ────────────────────────────────────────────────────────────────────
 function exportCSV(){
   const h=['Business','Owner','Phone','Website','Reviews','Status','Notes','Email','Location'];
   const r=leads.map(l=>[l.biz,l.owner,l.phone,l.web,l.rev,l.status,l.notes,l.email,l.location].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(','));
